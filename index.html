@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Web Foot Pro - Ultimate Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <div class="user-info">
+                <h1 id="meuTimeNome">Meu Time</h1>
+                <span>Saldo: <b id="meuSaldo">R$ 1000</b></span>
+            </div>
+            <nav>
+                <button onclick="showTab('tab-elenco')">Elenco</button>
+                <button onclick="showTab('tab-tabela')">Tabela</button>
+                <button onclick="showTab('tab-mercado')">Mercado</button>
+                <button onclick="showTab('tab-jogo')" class="btn-jogar">PRÓXIMO JOGO</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- ABA ELENCO -->
+            <section id="tab-elenco" class="tab-content">
+                <h2>Gerenciar Elenco</h2>
+                <div id="lista-elenco" class="grid-cards"></div>
+            </section>
+
+            <!-- ABA TABELA -->
+            <section id="tab-tabela" class="tab-content" style="display:none">
+                <h2>Classificação</h2>
+                <table id="tabela-pontos">
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Time</th>
+                            <th>P</th>
+                            <th>J</th>
+                            <th>V</th>
+                            <th>SG</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+
+            <!-- ABA MERCADO -->
+            <section id="tab-mercado" class="tab-content" style="display:none">
+                <h2>Mercado de Transferências</h2>
+                <div id="lista-mercado" class="grid-cards"></div>
+            </section>
+
+            <!-- ABA JOGO -->
+            <section id="tab-jogo" class="tab-content" style="display:none">
+                <div class="match-ui">
+                    <div class="scoreboard">
+                        <div id="m-casa">CASA</div>
+                        <div id="m-placar">0 - 0</div>
+                        <div id="m-visitante">VISITANTE</div>
+                        <div id="m-tempo">00'</div>
+                    </div>
+
+                    <div class="match-container">
+                        <div class="canvas-wrapper">
+                            <canvas id="campo" width="700" height="450"></canvas>
+                            <div id="player-label">Jogador</div>
+                            <div id="event-overlay">
+                                <h1 id="event-text">GOL!</h1>
+                            </div>
+                            <div id="end-screen">
+                                <h1 style="color:#ffd700">FIM DE PARTIDA</h1>
+                                <h2 id="end-placar">0 - 0</h2>
+                                <button onclick="showTab('tab-tabela')">VOLTAR À TABELA</button>
+                            </div>
+                        </div>
+
+                        <div class="match-sidebar">
+                            <div class="sidebar-tabs">
+                                <button onclick="showMatchPane('log')">Relato</button>
+                                <button onclick="showMatchPane('stats')">Estatísticas</button>
+                            </div>
+                            <div id="match-log" class="pane"></div>
+                            <div id="match-stats" class="pane" style="display:none">
+                                <table class="stats-table">
+                                    <tbody id="stats-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="match-controls">
+                        <button id="startMatchBtn" onclick="engine.start()">INICIAR PARTIDA</button>
+                        <select id="mentalidade" onchange="engine.mudarMentalidade(this.value)">
+                            <option value="0.7">Retranca</option>
+                            <option value="1.0" selected>Equilibrado</option>
+                            <option value="1.5">Ataque Total</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
